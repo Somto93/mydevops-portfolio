@@ -221,6 +221,24 @@ git commit -m "Document Cloud and IaaS deployment exercises"
 git push -u origin HEAD
 ```
 
+# Cloud & IaaS Basics — Exercises
+
+This directory documents my hands-on cloud infrastructure exercises using DigitalOcean, Linux, SSH, SCP, and Node.js deployment.
+
+## Source Code
+
+The complete application source code and practical exercises are available in my separate GitHub repository:
+
+[Cloud Basics Exercises](https://github.com/Somto93/cloud-basic-exercise)
+
+## Technologies Used
+
+- DigitalOcean
+- Ubuntu Linux
+- SSH and SCP
+- Node.js and npm
+- Git and GitHub
+
 Generated deployment archives can be distributed via a release or artifact repository; the normal Git repository is for source code and configuration.
 
 ## References
