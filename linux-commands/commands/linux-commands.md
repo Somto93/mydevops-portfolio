@@ -226,6 +226,7 @@ ps aux                       # Show running processes
 ssh user@192.168.56.102            # Connect to a lab VM (example IP)
 ssh-keygen -t ed25519 -C "lab-key" # Create a modern SSH key pair
 ssh -i ~/.ssh/id_ed25519 user@192.168.56.102
+scp /mnt/c/Users/somto/IdeaProjects/java-react-example/build/libs/java-react-example.jar root@serveraddress:/root
 ```
 
 - `~/.ssh/known_hosts` records server host keys for server identity checks.
