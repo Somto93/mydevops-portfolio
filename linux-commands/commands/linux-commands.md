@@ -105,6 +105,7 @@ sudo chgrp devops notes.txt              # Change group
 chmod u+x script.sh                      # Make executable by owner
 chmod g-w config.yaml                    # Remove group write
 chmod 740 script.sh                      # Owner rwx; group r; others none
+usermod -aG sudo somto                   # Give somto a sudo access
 ```
 
 **Permission values:** read = 4, write = 2, execute = 1. For example, `750` gives the owner `rwx`, group `r-x`, and others no permissions. Avoid `chmod 777` in normal practice.
