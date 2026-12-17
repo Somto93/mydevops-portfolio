@@ -255,23 +255,7 @@ Tools mentioned in the lecture include **Jenkins** and **Docker**. CI/CD moves t
 | `Unable to access jarfile` | Wrong filename/path | List `build/libs/` and use the real JAR path |
 | `ENOENT ... package.json` | Wrong working directory | Find `package.json`, then run npm from that directory |
 
-## 11. Module Checklist
-
-The course checklist covers the following topics. Check them off as you complete the demonstrations; viewing the lecture notes alone does not establish that every hands-on task is complete.
-
-- [ ] Introduction to build and package manager tools
-- [ ] Install required build tools (and follow installation guidance for the OS)
-- [x] Build a Java Gradle artifact — verified in practical terminal output
-- [ ] Build a Java Maven artifact
-- [ ] Add a new dependency to a project
-- [x] Run a packaged Java application — verified in practical terminal output
-- [ ] Build a JavaScript application
-- [ ] Review tools for other programming languages
-- [ ] Publish an artifact to a repository
-- [ ] Review build tools with Docker
-- [ ] Review build tools in DevOps/CI/CD
-
-## 12. References and Further Reading
+## 11. References and Further Reading
 
 **Course material**
 
