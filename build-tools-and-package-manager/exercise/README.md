@@ -123,7 +123,7 @@ Rebuild and start the JAR with two sample parameters:
 
 ```bash
 ./gradlew clean build
-java -jar build/libs/build-tools-exercises-1.0-SNAPSHOT.jar hello devops
+java -jar build/libs/build-tools-exercises-1.0-SNAPSHOT.jar somto obinwa
 ```
 
 The application should log the two arguments. **The provided terminal history does not yet show a successful two-parameter run**, so this step is documented as a command to execute and verify, not a completed result.
