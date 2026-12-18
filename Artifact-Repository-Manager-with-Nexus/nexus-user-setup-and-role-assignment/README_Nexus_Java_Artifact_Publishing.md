@@ -21,7 +21,7 @@ The tutor explains that Nexus already includes Maven hosted repositories named *
 **How the tutor demonstrates it:**
 
 1. Sign in to Nexus.
-2. Navigate to **Security → Users**.
+2. Navigate to **Setting → Security → Users**.
 3. Observe the default **admin** and **anonymous** users.
 4. Select the option to **create a new user**.
 5. Fill in all required user fields. The tutor uses their own name in the demonstration.
