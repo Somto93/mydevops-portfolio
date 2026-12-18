@@ -100,27 +100,69 @@ Use `*-SNAPSHOT` versions in `maven-snapshots` and release versions such as `1.0
 ```groovy
 plugins {
     id 'java'
-    id 'maven-publish'
+    id 'groovy'
+    id 'org.springframework.boot' version '4.1.0'
+    id 'io.spring.dependency-management' version '1.1.7'
 }
 
 group = 'com.example'
-version = '1.0.0-SNAPSHOT'
+version = '1.0-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+apply plugin: 'maven-publish'
 
 publishing {
     publications {
-        mavenJava(MavenPublication) {
-            from components.java
-        }
-    }
-    repositories {
-        maven {
-            url = uri('http://<NEXUS_HOST>:8081/repository/maven-snapshots/')
-            allowInsecureProtocol = true // lab only; prefer HTTPS
-            credentials {
-                username = providers.gradleProperty('nexusUsername').orNull
-                password = providers.gradleProperty('nexusPassword').orNull
+        create("maven", MavenPublication) {
+            artifact("build/libs/java-react-example-$version" + ".jar") {
+                extension = 'jar'
             }
         }
+    }
+
+    repositories {
+        maven {
+            name = 'nexus'
+            url = "http://serverip:portnumber/repository/maven-snapshots/"
+            allowInsecureProtocol = true
+            credentials {
+                username = project.repoUser
+                password = project.repoPassword
+            }
+        }
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://repo.spring.io/milestone' }
+    maven { url = 'https://repo.spring.io/snapshot' }
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+dependencies {
+    implementation "org.springframework.boot:spring-boot-starter-web"
+    implementation "org.springframework.boot:spring-boot-devtools"
+
+    testImplementation "org.springframework.boot:spring-boot-starter-test"
+    testImplementation "org.spockframework:spock-spring:2.4-groovy-5.0"
+}
+
+tasks.withType(Test) {
+    useJUnitPlatform()
+    testLogging {
+        exceptionFormat = 'full'
+        events 'passed', 'skipped', 'failed'
     }
 }
 ```
