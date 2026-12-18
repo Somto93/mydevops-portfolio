@@ -290,15 +290,15 @@ The tutor explains that Nexus stores the artifact alongside additional metadata 
 
 1. Open the Java Maven project.
 2. Open **`pom.xml`**.
-   ```xml
-   <distributionManagement>
-        <snapshotRepository>
-            <id>nexus-snapshots</id>
-            <url>http://http://serverip:portnumber/repository/maven-snapshots</url>
-        </snapshotRepository>
-    </distributionManagement>
-    ```
-4. Add the **Maven deploy plugin** configuration shown in the lecture.
+3. Add the **Maven deploy plugin** configuration shown in the lecture.
+    ```xml
+     <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-deploy-plugin</artifactId>
+                <version>3.1.4</version>
+            </plugin>
+      ```
+
 5. Refresh the Maven project so the plugin is downloaded.
 
 **Note:** The tutor pastes this configuration on screen; its exact XML is not spoken in the transcript.
@@ -310,9 +310,25 @@ The tutor explains that Nexus stores the artifact alongside additional metadata 
 **How:**
 
 1. Add a **`distributionManagement`** section in `pom.xml`.
-2. Configure a **`snapshotRepository`**.
-3. Set its URL to the existing Nexus **`maven-snapshots`** repository.
-4. Set a repository **ID**, demonstrated as **`nexus-snapshots`**.
+   ```xml
+   <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <url>http://http://serverip:portnumber/repository/maven-snapshots</url>
+        </snapshotRepository>
+    </distributionManagement>
+    ```
+3. Configure a **`snapshotRepository`**. 
+4. Set its URL to the existing Nexus **`maven-snapshots`** repository. <url>http://http://serverip:portnumber/repository/maven-snapshots</url>
+5. Set a repository **ID**, demonstrated as **`nexus-snapshots`**. <id>nexus-snapshots</id>
+   ```xml
+   <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <url>http://http://serverip:portnumber/repository/maven-snapshots</url>
+        </snapshotRepository>
+    </distributionManagement>
+    ```
 
 The tutor explains that the repository ID distinguishes repositories when several are configured. A release repository would use its own corresponding configuration.
 
@@ -322,7 +338,7 @@ The tutor explains that the repository ID distinguishes repositories when severa
 
 **How:**
 
-1. In the terminal, navigate to the hidden **`~/.m2/`** directory.
+1. In the terminal, navigate to the hidden **`ls ~/.m2/`** directory and cd into it **`cd ~/.m2/**`.
 2. Observe that its `repository/` subdirectory contains locally downloaded Maven dependencies.
 3. At the **same level as** `repository/`, create a file named exactly **`settings.xml`**.
 4. In that file, add a `settings` configuration containing `servers`.
@@ -331,6 +347,24 @@ The tutor explains that the repository ID distinguishes repositories when severa
 7. Save the file.
 
 **Key relationship:** The matching IDs connect Maven's target repository configuration in `pom.xml` to its credentials in `~/.m2/settings.xml`.
+
+```xml
+   
+<settings xmlns="http://maven.apache.org/SETTINGS/1.2.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.2.0
+          https://maven.apache.org/xsd/settings-1.2.0.xsd">
+
+    <servers>
+        <server>
+            <id>nexus-snapshots</id>
+            <username>YOUR_NEXUS_USERNAME</username>
+            <password>YOUR_NEXUS_PASSWORD</password>
+        </server>
+    </servers>
+
+</settings>
+```
 
 ### Step 17 — Build the Maven JAR
 
