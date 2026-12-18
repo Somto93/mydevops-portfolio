@@ -290,8 +290,16 @@ The tutor explains that Nexus stores the artifact alongside additional metadata 
 
 1. Open the Java Maven project.
 2. Open **`pom.xml`**.
-3. Add the **Maven deploy plugin** configuration shown in the lecture.
-4. Refresh the Maven project so the plugin is downloaded.
+   ```xml
+   <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <url>http://http://serverip:portnumber/repository/maven-snapshots</url>
+        </snapshotRepository>
+    </distributionManagement>
+    ```
+4. Add the **Maven deploy plugin** configuration shown in the lecture.
+5. Refresh the Maven project so the plugin is downloaded.
 
 **Note:** The tutor pastes this configuration on screen; its exact XML is not spoken in the transcript.
 
