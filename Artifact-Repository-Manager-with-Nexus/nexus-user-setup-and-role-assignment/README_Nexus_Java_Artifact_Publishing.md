@@ -88,6 +88,77 @@ The tutor explains that Nexus already includes Maven hosted repositories named *
 
 1. Open the **Java Gradle project** in the editor.
 2. Add the publishing plugin for a **Maven-formatted repository** to the Gradle build configuration.
+   ### Gradle (`build.gradle`)
+
+```groovy
+plugins {
+    id 'java'
+    id 'groovy'
+    id 'org.springframework.boot' version '4.1.0'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.example'
+version = '1.0-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+apply plugin: 'maven-publish'
+
+publishing {
+    publications {
+        create("maven", MavenPublication) {
+            artifact("build/libs/java-react-example-$version" + ".jar") {
+                extension = 'jar'
+            }
+        }
+    }
+
+    repositories {
+        maven {
+            name = 'nexus'
+            url = "http://serverip:portnumber/repository/maven-snapshots/"
+            allowInsecureProtocol = true
+            credentials {
+                username = project.repoUser
+                password = project.repoPassword
+            }
+        }
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://repo.spring.io/milestone' }
+    maven { url = 'https://repo.spring.io/snapshot' }
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+dependencies {
+    implementation "org.springframework.boot:spring-boot-starter-web"
+    implementation "org.springframework.boot:spring-boot-devtools"
+
+    testImplementation "org.springframework.boot:spring-boot-starter-test"
+    testImplementation "org.spockframework:spock-spring:2.4-groovy-5.0"
+}
+
+tasks.withType(Test) {
+    useJUnitPlatform()
+    testLogging {
+        exceptionFormat = 'full'
+        events 'passed', 'skipped', 'failed'
+    }
+}
+```
 3. Refresh the Gradle project in the editor so Gradle can load the updated configuration.
 
 **Note:** The recording describes the plugin but does not contain its literal pasted configuration line.
