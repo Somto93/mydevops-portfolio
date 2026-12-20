@@ -120,6 +120,13 @@ Replace `COMPONENT_ID` with an ID returned in Step 4.
 
 **Note:** The transcript describes using the download URL but does not dictate an exact artifact-download `curl` command.
 
+use this script in downloading the jar file 
+```scripts
+  wget --user=(remove the bracket and add your nexus username) --ask-password \
+"http://serverip:portnumber/repository/maven-snapshots/com/example/java-maven-app/1.1.0-SNAPSHOT/java-maven-app-1.1.0-20261220.081812-1.jar" \
+-O java-maven-app.jar 
+```
+
 ## Step 8 — Understand the automation use case
 
 **Why:** An automated deployment may need to select an artifact version, download it and deploy it without someone browsing Nexus manually.
