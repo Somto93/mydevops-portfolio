@@ -154,6 +154,19 @@ By default, Docker expects secure registry transport. The tutor's Nexus example 
 3. Add the registry endpoint to the JSON configuration, **preserving all existing settings**.
 4. Select **Apply & Restart**.
 
+or
+on the terminal
+```sudo cat /etc/docker/daemon.json```
+if not available
+```sudo mkdir -p /etc/docker```
+```sudo nano /etc/docker/daemon.json```
+add 
+```{
+  "insecure-registries": [
+    "134.199.150.91:8083"
+  ]
+}
+```
 Example JSON entry:
 
 ```json
