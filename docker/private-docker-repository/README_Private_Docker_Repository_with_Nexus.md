@@ -161,7 +161,8 @@ if not available
 ```sudo mkdir -p /etc/docker```
 ```sudo nano /etc/docker/daemon.json```
 add 
-```{
+```
+{
   "insecure-registries": [
     "134.199.150.91:8083"
   ]
