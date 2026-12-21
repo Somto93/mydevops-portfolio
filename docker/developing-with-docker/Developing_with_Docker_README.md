@@ -69,8 +69,8 @@ The tutor searched Docker Hub for MongoDB and Mongo Express. MongoDB was the off
 For a reproducible example, the commands below use `mongo:7` and `mongo-express:latest` as an illustrative alternative, rather than claiming these exact tags were used in the lecture:
 
 ```bash
-docker pull mongo:7
-docker pull mongo-express:latest
+docker pull mongo
+docker pull techworldwithnana/mongo-express
 docker images
 ```
 
