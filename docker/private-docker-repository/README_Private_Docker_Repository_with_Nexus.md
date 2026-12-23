@@ -173,11 +173,24 @@ Example JSON entry:
 ```json
 {
   "insecure-registries": ["134.199.150.91:8083"]
+} 
+```
+to add multiple entries
+```
+{
+  "insecure-registries": [
+    "134.199.150.91:8080",
+    "134.199.150.91:8083"
+  ]
 }
 ```
 
 > The code above illustrates the setting, **not** a complete replacement for an existing Docker Engine configuration. Merge the key into the JSON already present.
 
+Restart Docker
+```
+sudo systemctl restart docker
+```
 ### Docker Engine installed directly on Linux
 
 Edit the Docker daemon's configuration at:
