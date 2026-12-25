@@ -400,7 +400,7 @@ Update the exact request URL in `index.html` to use the deployed server address 
 
 ```javascript
 // Illustrative replacement; preserve the real API path used in index.html
-const backendOrigin = "http://134.199.150.91:9090";
+const HOST = "134.199.150.91";
 ```
 
 Then rebuild the JAR and image and push a new tag. Update the Compose `image:` value if the tag changes. When the frontend and backend share one origin, relative URLs are generally preferable to a hardcoded server IP.
