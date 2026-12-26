@@ -271,6 +271,20 @@ You can also configure **Post-build Actions → Archive the artifacts** with a p
 target/*.jar
 ```
 
+You can see your jar file on the jenkins server
+```
+ sudo docker exec -it jenkins bash
+jenkins@e3df9252bda2:/$ ls var/jenkins_home/jobs
+java-maven-jobs  my-job
+jenkins@e3df9252bda2:/$ ls var/jenkins_home/workspace
+java-maven-jobs  java-maven-jobs@tmp  my-job
+jenkins@e3df9252bda2:/$ ls var/jenkins_home/workspace/java-maven-jobs
+Dockerfile  Jenkinsfile  pom.xml  script.groovy  src  target
+jenkins@e3df9252bda2:/$ ls var/jenkins_home/workspace/java-maven-jobs/target
+classes            java-maven-app-1.1.0-SNAPSHOT.jar           maven-archiver
+generated-sources  java-maven-app-1.1.0-SNAPSHOT.jar.original  maven-status
+```
+
 This is an optional practical improvement, not a step established by the transcript so far.
 
 > **Lecture status:** The provided transcript ends as the lecturer starts reviewing the Java Maven build's console output. Do not claim a particular test result, JAR filename, or completed artifact archival until it is observed.
